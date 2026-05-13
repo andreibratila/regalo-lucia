@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
+/* ─── Design tokens ─────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --tok-bg:         #f0d5cf;
+  --tok-bg-soft:    #e8c5be;
+  --tok-bg-deep:    #2a1218;
+  --tok-ink:        #1c0d10;
+  --tok-ink-soft:   #5a3e44;
+  --tok-rose:       #e094a3;
+  --tok-rose-deep:  #b04257;
+  --tok-gold:       #c9a96e;
+  --tok-gold-bright:#e6c887;
+  --tok-paper:      #fbf3ee;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+  background: radial-gradient(ellipse at 30% 20%, #b04257 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, #c9a96e44 0%, transparent 50%), radial-gradient(ellipse at 50% 50%, #2a1218 0%, #0a0306 100%);
+
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shakeX {
+  0%,  100% { transform: translateX(0); }
+  20%, 60%  { transform: translateX(-6px); }
+  40%, 80%  { transform: translateX(6px); }
+}
+
+@keyframes flash-gold {
+  0%   { filter: brightness(1); }
+  35%  { filter: brightness(1.7) sepia(.6); }
+  100% { filter: brightness(1); }
 }
