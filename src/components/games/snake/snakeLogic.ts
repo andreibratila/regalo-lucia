@@ -21,7 +21,11 @@ export const INITIAL_LENGTH = CONFIG.snake.initialLength;
 export const SWIPE_THRESHOLD = 30;
 export const OBSTACLE_SIZE = 3;
 
-export function cellHitsObstacle(cell: Cell, obstacle: Cell, size: number): boolean {
+export function cellHitsObstacle(
+  cell: Cell,
+  obstacle: Cell,
+  size: number,
+): boolean {
   return (
     cell.x >= obstacle.x &&
     cell.x < obstacle.x + size &&
@@ -30,11 +34,18 @@ export function cellHitsObstacle(cell: Cell, obstacle: Cell, size: number): bool
   );
 }
 
-export function cellHitsAnyObstacle(cell: Cell, obstacles: readonly Cell[], size: number): boolean {
+export function cellHitsAnyObstacle(
+  cell: Cell,
+  obstacles: readonly Cell[],
+  size: number,
+): boolean {
   return obstacles.some((o) => cellHitsObstacle(cell, o, size));
 }
 
-export function getAllObstacleCells(obstacles: readonly Cell[], size: number): Cell[] {
+export function getAllObstacleCells(
+  obstacles: readonly Cell[],
+  size: number,
+): Cell[] {
   return obstacles.flatMap((o) =>
     Array.from({ length: size * size }, (_, i) => ({
       x: o.x + (i % size),

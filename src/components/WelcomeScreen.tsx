@@ -79,6 +79,7 @@ export function WelcomeScreen({
   return (
     <>
       <div
+        className="no-scrollbar"
         style={{
           position: "relative",
           height: "100%",

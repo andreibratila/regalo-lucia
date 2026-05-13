@@ -148,10 +148,11 @@ export function Snake({ onComplete }: SnakeProps) {
 
   const resizeCanvas = useCallback(() => {
     const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
+    if (!canvas) return;
 
-    const size = container.clientWidth;
+    // Read size AFTER CSS has constrained the element (width: 100%)
+    const size = canvas.clientWidth;
+    if (size === 0) return;
     canvas.width = size;
     canvas.height = size;
     cellSizeRef.current = Math.floor(size / GRID);
@@ -160,7 +161,7 @@ export function Snake({ onComplete }: SnakeProps) {
   useEffect(() => {
     resizeCanvas();
     const observer = new ResizeObserver(resizeCanvas);
-    if (containerRef.current) observer.observe(containerRef.current);
+    if (canvasRef.current) observer.observe(canvasRef.current);
     return () => {
       observer.disconnect();
     };
@@ -567,21 +568,15 @@ export function Snake({ onComplete }: SnakeProps) {
         )}
       </div>
 
-      <div
-        ref={containerRef}
-        style={{
-          width: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      <div style={{ width: "100%" }}>
         <canvas
           ref={canvasRef}
           role="img"
           aria-label="Juego de la serpiente"
           style={{
             display: "block",
+            width: "100%",
+            aspectRatio: "1",
             border: `1px solid ${TOK.gold}44`,
             touchAction: "none",
           }}
